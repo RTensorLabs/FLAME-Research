@@ -1,5 +1,30 @@
 # flame-research end-to-end guide
 
+> **Beginners:** read `FLAME/docs/beginners-guide.md` first (tokens, loss, epochs…), and finish
+> FLAME's guide steps ①–④ (setup, build, test, sanity runs). This repo builds on FLAME and
+> uses the same GPU setup.
+
+## What we are testing, in plain words
+
+A normal language model sends every token through **all** its layers. Our **modular** model
+has a pool of small "modules" and a **router** that picks, for each token (or group of 16
+tokens), which module to use next, up to 4 times, and may decide to **STOP** early. If this
+works, a model could keep only the modules it currently needs in GPU memory and load others
+on demand: the original motivation of the whole project.
+
+To know whether it works, we compare it fairly against:
+- a normal (**dense**) model with the same number of parameters;
+- a dense model that does the same amount of computation per token;
+- a standard **mixture-of-experts** (MoE) model.
+
+We test on two kinds of data:
+- **synthetic tasks** (addition, variable look-ups, bracket matching) where we *know* which
+  examples are harder: does the router spend more steps on harder ones?
+- **TinyStories**, simple English stories: is the language quality comparable?
+
+Finally, a **simulator** replays which modules were used, to estimate how well a small
+module cache would work on a laptop or phone.
+
 From zero to answered research questions: build, test, run the experiments, analyse them,
 and record the results. Commands are run from `flame-research/` unless stated otherwise.
 Times are for an RTX 3070 Ti Laptop (8 GB). What the experiments test and the
@@ -85,7 +110,8 @@ flame-research compare runs/tasks-*
 
 ## 5. Experiment 2: TinyStories language modelling (≈ 3–8 GPU hours, 1–2 weeks)
 
-Prepare the data once in FLAME (the configs read `../FLAME/data/…`):
+Prepare the data once in FLAME (the configs read `../FLAME/data/…`). Download size ≈ 2.2 GB;
+link, licence and details: `FLAME/docs/datasets.md` (TinyStories).
 
 ```bash
 cd ~/code/FLAME

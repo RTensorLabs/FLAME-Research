@@ -1,6 +1,6 @@
 # flame-research — dynamically routed modular language models
 
-The research track of [FLAME](https://github.com/RTensorLabs/FLAME). It tests one hypothesis:
+The research track of [FLAME](https://github.com/RTensorLabs/FLAME). **Beginners: start with [`docs/end-to-end-guide.md`](docs/end-to-end-guide.md).** It tests one hypothesis:
 
 > **Can a small language model dynamically construct a computation path through independently
 > learned modules, using a shared latent workspace, while retaining comparable quality to a
@@ -37,7 +37,7 @@ Clone next to FLAME (this crate depends on `../FLAME/crates/flame`):
 ```bash
 mkdir -p ~/code && cd ~/code
 git clone https://github.com/RTensorLabs/FLAME
-git clone https://github.com/RTensorLabs/flame-research
+git clone https://github.com/RTensorLabs/FLAME-Research flame-research
 cd flame-research
 cargo build --release --features cuda     # or without --features cuda for CPU
 cargo test --release
