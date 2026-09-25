@@ -9,6 +9,8 @@ The research track of [FLAME](https://github.com/RTensorLabs/FLAME). It tests on
 It also asks the follow-up systems question: **does that structure make partial residency
 (keeping only some modules in fast memory) practical?**
 
+**Step-by-step: [`docs/end-to-end-guide.md`](docs/end-to-end-guide.md).**
+
 ## What's here
 
 | piece | file |
