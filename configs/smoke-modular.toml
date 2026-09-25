@@ -1,0 +1,30 @@
+# Tiny CPU smoke test (~1–2 min): checks the whole pipeline runs. Not an experiment.
+[model]
+kind = "modular"
+d_model = 64
+n_heads = 4
+n_modules = 4
+module_hidden = 96
+max_steps = 3
+n_prelude = 1
+n_coda = 1
+routing = "chunk"
+chunk_size = 8
+stop = true
+max_seq_len = 64
+
+[train]
+micro_batch_size = 32
+seq_len = 64
+max_steps = 150
+lr = 3e-3
+min_lr = 3e-4
+warmup_steps = 20
+eval_every = 50
+eval_batches = 4
+log_every = 25
+
+[data]
+kind = "synthetic"
+tasks = ["add", "chain", "brackets"]
+max_difficulty = 3

@@ -1,0 +1,29 @@
+# Dense baseline with about the SAME ACTIVE compute per token as the modular model
+# (run `flame-research params` and `compare` to check; adjust n_layers if the modular model's
+# average steps end up very different from ~3).
+# Data: synthetic tasks (add / chain / brackets, difficulty 1–8).
+
+[model]
+kind = "dense"
+d_model = 256
+n_layers = 4
+n_heads = 8
+max_seq_len = 256
+
+[train]
+micro_batch_size = 64
+seq_len = 64
+max_steps = 5000
+lr = 1e-3
+min_lr = 1e-4
+warmup_steps = 200
+weight_decay = 0.1
+eval_every = 500
+eval_batches = 10
+log_every = 50
+checkpoint_every_minutes = 10
+
+[data]
+kind = "synthetic"
+tasks = ["add", "chain", "brackets"]
+max_difficulty = 8

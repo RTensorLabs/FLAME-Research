@@ -1,0 +1,37 @@
+# Modular model, per-token routing: maximum flexibility, worst expected locality.
+# Data: TinyStories (4096-token BPE; prepare it first, see research/README.md).
+
+[model]
+kind = "modular"
+d_model = 256
+n_heads = 8
+n_modules = 16
+module_hidden = 256
+max_steps = 4
+min_steps = 1
+n_prelude = 1
+n_coda = 1
+shared_attention = true
+routing = "token"
+stop = true
+max_seq_len = 256
+balance_coef = 0.01
+compute_coef = 0.01
+
+[train]
+micro_batch_size = 32
+grad_accum_steps = 2
+seq_len = 256
+max_steps = 6000
+lr = 1e-3
+min_lr = 1e-4
+warmup_steps = 200
+eval_every = 500
+eval_batches = 40
+log_every = 50
+checkpoint_every_minutes = 10
+
+[data]
+kind = "tokens"
+tokenizer = "../FLAME/data/tokenizers/tinystories-4k.json"
+dataset_dir = "../FLAME/data/tinystories"
