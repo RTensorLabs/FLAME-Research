@@ -2,6 +2,7 @@
 
 | doc | contents |
 |---|---|
+| [developer-guide.md](developer-guide.md) | **the code**: tour, how it uses FLAME, design decisions and why, practices, build log, how to extend |
 | [hypothesis-and-protocol.md](hypothesis-and-protocol.md) | the hypothesis, baselines, metrics, **pre-registered success criteria**, run order |
 | [modular-architecture.md](modular-architecture.md) | how the modular model works and why each design decision was made |
 | [related-work.md](related-work.md) | prior art to read (and what is and isn't new here) |

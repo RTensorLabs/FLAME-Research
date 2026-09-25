@@ -121,6 +121,6 @@ flame-research compare      comparison table of runs (loss, params, steps, FLOPs
 
 ## Documentation
 
-[`docs/`](docs/README.md): hypothesis and protocol (pre-registered success criteria),
+[`docs/`](docs/README.md): a developer guide (code tour, design decisions, build log), hypothesis and protocol (pre-registered success criteria),
 architecture and design decisions, related work, the residency simulator, time estimates,
 and the experiment log. The first finding is already recorded: STOP collapses without exploration.
