@@ -1,5 +1,9 @@
 # flame-research — dynamically routed modular language models
 
+> **New to the project?** The universal guide for all three repositories is in FLAME:
+> [`docs/universal/01-complete-guide.md`](https://github.com/RTensorLabs/FLAME/blob/main/docs/universal/01-complete-guide.md).
+> How this repo is built (diagrams): [`docs/architecture.md`](docs/architecture.md).
+
 The research track of [FLAME](https://github.com/RTensorLabs/FLAME). **Beginners: start with [`docs/end-to-end-guide.md`](docs/end-to-end-guide.md).** It tests one hypothesis:
 
 > **Can a small language model dynamically construct a computation path through independently

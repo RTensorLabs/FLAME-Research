@@ -2,6 +2,7 @@
 
 | doc | contents |
 |---|---|
+| [architecture.md](architecture.md) | how the code and the models are built, and how data flows (diagrams) |
 | [end-to-end-guide.md](end-to-end-guide.md) | **run everything in order**: build → test → smoke → experiments 1–3 → ablations → write-up, with what to watch for |
 | [developer-guide.md](developer-guide.md) | **the code**: tour, how it uses FLAME, design decisions and why, practices, build log, how to extend |
 | [hypothesis-and-protocol.md](hypothesis-and-protocol.md) | the hypothesis, baselines, metrics, **pre-registered success criteria**, run order |
